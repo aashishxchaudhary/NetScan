@@ -47,25 +47,57 @@ and prints a purple, colour-coded report that tells you what to fix first.
 - **Demo mode**: `--demo` shows a sample report without nmap or a network
 - Honours `NO_COLOR`, works on Windows, Linux and macOS
 
-## Quick start
+## Quick start (automatic setup)
+
+One script creates a virtual environment, installs the Python dependency, installs nmap and runs a self-test. It works the same on every OS.
+
+**Linux / macOS / WSL**
 
 ```bash
-# 1. get the code
 git clone https://github.com/aashishxchaudhary/netscan.git
 cd netscan
-
-# 2. install the Python dependency (nmap itself is installed in step 3)
-pip install -r requirements.txt
-
-# 3. install the nmap program (see the table below), then:
-python netscan.py            # scans your own /24 network
+bash setup.sh          # add --yes to skip all questions
+./run.sh --demo        # sample report, no network touched
+./run.sh               # scan your own network
 ```
 
-Not sure it works? Try `python netscan.py --demo` first. It needs no nmap and no network.
+**Windows** (PowerShell or Command Prompt)
 
-### Installing nmap
+```bat
+git clone https://github.com/aashishxchaudhary/netscan.git
+cd netscan
+setup.bat
+run.bat --demo
+run.bat
+```
 
-NetScan is a friendly front-end for [Nmap](https://nmap.org), so the `nmap` program must be installed and on your `PATH`.
+No git? Click **Code > Download ZIP** on GitHub, unzip it, then double-click `setup.bat` (Windows) or run `bash setup.sh` (Linux / macOS).
+
+`run.sh` / `run.bat` always use the virtual environment, so you never have to activate it. For MAC addresses run `sudo ./run.sh` (Windows: open the terminal as Administrator). You can run the setup script again at any time; it only fixes what is missing.
+
+| Setup option | What it does |
+|---|---|
+| `--yes` / `-Yes` | Install missing packages without asking |
+| `--no-nmap` / `-NoNmap` | Skip the nmap check (demo mode still works) |
+| `--dev` / `-Dev` | Also install pytest for development |
+| `--recreate` / `-Recreate` | Delete and rebuild the `.venv` folder |
+
+### Manual setup
+
+If you prefer to do it yourself:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python netscan.py --demo
+```
+
+On recent Debian, Ubuntu and Kali, `pip install` outside a virtual environment is blocked ("externally-managed-environment"), so use the venv above.
+
+### Installing nmap by hand
+
+`setup.sh` / `setup.ps1` already do this for you. NetScan is a friendly front-end for [Nmap](https://nmap.org), so the `nmap` program must be installed and on your `PATH`.
 
 | OS | Command |
 |----|---------|
@@ -264,6 +296,8 @@ The tests use a fake nmap, so you do not need nmap installed to run them.
 netscan/
 ├── netscan.py              # the whole tool (single file)
 ├── tests/test_netscan.py   # unit tests
+├── setup.sh / setup.ps1 / setup.bat   # one-step installers
+├── run.sh / run.bat        # launchers (use the .venv)
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── pyproject.toml          # lets you `pip install .`
