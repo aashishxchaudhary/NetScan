@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.vscode/
+.idea/
+.DS_Store
+# scan reports contain your network layout - never commit them
+netscan-report*.*
+report.json
+report.md
+report.html
